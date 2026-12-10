@@ -23,6 +23,7 @@ const data = projects.map((p) => forBrowser(p, profile.githubUser, t.projectPath
         <span class="ctx">{p.context[lang]}</span>
         {p.line && <p>{p.line[lang]}</p>}
         <span class="stack">{p.stack.map((s) => <span>{s}</span>)}</span>
+        {p.repo && <a class="code" href={`https://github.com/${profile.githubUser}/${p.repo}`} rel="noopener">{t.projects.code}</a>}
       </li>
     ))}
   </ul>
@@ -34,6 +35,7 @@ const data = projects.map((p) => forBrowser(p, profile.githubUser, t.projectPath
   .others li { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; background: var(--surface); display: flex; flex-direction: column; gap: 6px; }
   .ctx { color: var(--muted); font-size: .88rem; }
   .others p { margin: 2px 0 4px; font-size: .95rem; }
+  .others .code { font-size: .9rem; margin-top: 6px; }
   .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
   .stack span { font: 12.5px 'JetBrains Mono', monospace; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; color: var(--muted); }
 </style>

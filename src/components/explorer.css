@@ -1,9 +1,13 @@
-.explorer .tabs { display: flex; gap: 4px; overflow-x: auto; padding: 4px; background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; width: max-content; max-width: 100%; scrollbar-width: thin; }
-.explorer .tabs button { font: inherit; font-size: .93rem; color: var(--muted); background: none; border: 0; border-radius: 9px; padding: 9px 16px; cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
-.explorer .tabs button:hover { color: var(--text); }
-.explorer .tabs button[aria-selected='true'] { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+/* project index: a numbered list beside the stage; wraps to plain pills on phones, never scrolls */
+.explorer.indexed { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: start; counter-reset: proj; }
+.explorer .tabs { display: flex; flex-direction: column; gap: 2px; }
+.explorer .tabs button { counter-increment: proj; font: inherit; font-size: .95rem; text-align: left; color: var(--muted); background: none; border: 0; border-left: 2px solid var(--line); border-radius: 0 8px 8px 0; padding: 10px 14px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.explorer .tabs button::before { content: counter(proj, decimal-leading-zero); font: .78rem 'JetBrains Mono', monospace; color: var(--muted); margin-right: 12px; }
+.explorer .tabs button:hover { color: var(--text); background: var(--bg2); }
+.explorer .tabs button[aria-selected='true'] { color: var(--text); font-weight: 600; border-left-color: var(--accent); background: var(--surface); }
+.explorer .tabs button[aria-selected='true']::before { color: var(--accent); }
 
-.explorer .stage { display: grid; grid-template-columns: 1.6fr 1fr; margin-top: 18px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); }
+.explorer .stage { display: grid; grid-template-columns: 1.6fr 1fr; min-width: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); }
 .explorer .canvas { background: radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0) 0 0 / 22px 22px, var(--bg2); border-right: 1px solid var(--line); padding: 12px; display: flex; flex-direction: column; justify-content: center; }
 .explorer .hint { font-size: .85rem; color: var(--muted); margin: 4px 8px; }
 
@@ -41,7 +45,14 @@
 .explorer .links { margin: auto 0 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .92rem; color: var(--muted); }
 .explorer .links a { color: var(--accent); font-weight: 600; }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .explorer .stage { grid-template-columns: 1fr; }
   .explorer .canvas { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 760px) {
+  .explorer.indexed { grid-template-columns: 1fr; gap: 14px; }
+  .explorer .tabs { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+  .explorer .tabs button { border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: .9rem; }
+  .explorer .tabs button::before { display: none; }
+  .explorer .tabs button[aria-selected='true'] { border-color: var(--accent); }
 }

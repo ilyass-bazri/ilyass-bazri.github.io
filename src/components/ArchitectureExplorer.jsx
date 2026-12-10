@@ -94,15 +94,16 @@ export default function ArchitectureExplorer({ projects, lang, t, single = false
     return () => window.removeEventListener('select-project', on);
   }, []);
   const onTabKey = (e) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
     if (!step) return;
+    e.preventDefault();
     const next = (index + step + projects.length) % projects.length;
     choose(next);
     tabs.current[next]?.focus();
   };
 
   return (
-    <div className="explorer">
+    <div className={single ? 'explorer' : 'explorer indexed'}>
       {!single && (
         <div className="tabs" role="tablist" aria-label={t.list} onKeyDown={onTabKey}>
           {projects.map((p, i) => (

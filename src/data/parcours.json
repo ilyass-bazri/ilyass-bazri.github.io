@@ -122,13 +122,14 @@
         "en": "MLOps pipeline for intrusion detection"
       },
       "context": {
-        "fr": "Projet de groupe (3) · ISMAGI · 2026",
-        "en": "Group project (3) · ISMAGI · 2026"
+        "fr": "Projet académique · ISMAGI · 2026",
+        "en": "Academic project · ISMAGI · 2026"
       },
       "line": {
         "fr": "Pipeline MLOps de détection d'intrusions (NSL-KDD).",
         "en": "MLOps pipeline for intrusion detection (NSL-KDD)."
       },
+      "repo": "mlops-cybersecurity-efm",
       "stack": [
         "XGBoost",
         "MLflow",
@@ -144,8 +145,8 @@
         "en": "Network security"
       },
       "context": {
-        "fr": "Module ISMAGI",
-        "en": "ISMAGI module"
+        "fr": "Module ISMAGI · mai 2026",
+        "en": "ISMAGI module · May 2026"
       },
       "line": {
         "fr": "Proxy transparent Squid + SquidGuard, règles iptables (VM Kali).",
@@ -184,6 +185,11 @@
       "Socket.io",
       "Python",
       "Django",
+      "Laravel",
+      "MySQL",
+      "MongoDB",
+      "Apache Hadoop",
+      "Flask",
       "HTML5",
       "CSS3",
       "Git",

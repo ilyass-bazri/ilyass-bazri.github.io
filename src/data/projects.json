@@ -19,6 +19,7 @@
       "Spring Boot",
       "Spring Cloud",
       "Microservices",
+      "API REST",
       "Docker"
     ],
     "images": [
@@ -188,6 +189,7 @@
     },
     "stack": [
       "Node.js",
+      "API REST",
       "PostgreSQL",
       "Redis",
       "React Native",
