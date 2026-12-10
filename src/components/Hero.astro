@@ -1,0 +1,43 @@
+---
+import profile from '../data/profile.json';
+import projects from '../data/projects.json';
+import { ui } from '../i18n.js';
+import HeroDevice from './HeroDevice.jsx';
+const { lang } = Astro.props;
+const t = ui[lang].hero;
+const [first, ...rest] = profile.name.split(' ');
+const list = projects.map((p) => ({ slug: p.slug, short: p.short[lang], stack: p.stack })); // no repo / dates in the browser
+---
+
+<section class="hero" aria-label={profile.name}>
+  <div>
+    <h1>{first}<b>{rest.join(' ')}</b></h1>
+    <p class="headline">{profile.headline[lang]}</p>
+    <div class="cta">
+      <a class="btn" href="#projets">{ui[lang].hero.seeProjects}</a>
+      <a class="btn ghost" href="#contact">{ui[lang].hero.contactMe}</a>
+    </div>
+  </div>
+  <HeroDevice client:load skills={profile.top5} projects={list} t={t.device} />
+  <dl class="facts">
+    <div><dt>{t.target}</dt><dd>{profile.target[lang]}</dd></div>
+    <div><dt>{t.available}</dt><dd>{profile.availability[lang]}, {profile.duration[lang]}</dd></div>
+    <div><dt>{t.cities}</dt><dd>{profile.cities.join(t.or)}</dd></div>
+  </dl>
+</section>
+
+<style>
+  .hero { padding: 72px 0 56px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px 56px; align-items: center; }
+  .facts { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); }
+  h1 { font-weight: 300; font-size: clamp(3rem, 8vw, 6.2rem); line-height: .95; letter-spacing: -.045em; margin: 0;
+       animation: rise .8s cubic-bezier(.2, .8, .2, 1) both; }
+  h1 b { font-weight: 700; display: block; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .headline { color: var(--muted); max-width: 52ch; margin: 28px 0; font-size: 1.02rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .facts { display: grid; gap: 14px; margin: 0; }
+  .facts div { border-left: 2px solid var(--accent); padding-left: 14px; }
+  .facts dt { font-size: .85rem; color: var(--muted); }
+  .facts dd { margin: 0; font-weight: 600; }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding-top: 48px; } .facts { grid-template-columns: 1fr; } }
+</style>

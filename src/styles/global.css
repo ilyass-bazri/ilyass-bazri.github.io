@@ -1,0 +1,55 @@
+/* C1 "Circuit" — dark first, petrol blue, teal accent, amber data packets */
+:root[data-theme='dark'] {
+  --bg: #0D1F2C; --bg2: #112838; --surface: #15303F; --line: #2B4A5C;
+  --text: #E4EDF1; --muted: #9DB2BE; --accent: #4FD1B5; --on-accent: #0D1F2C; --packet: #F2B544; --dim: 0.28;
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --bg: #EDF2F4; --bg2: #E2EAEE; --surface: #FFFFFF; --line: #BCCBD4;
+  --text: #0F2330; --muted: #475E6D; --accent: #08705B; --on-accent: #FFFFFF; --packet: #B86F00; --dim: 0.3;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16.5px/1.65 'Sora', system-ui, sans-serif;
+  transition: background-color .3s, color .3s;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+@media (max-width: 520px) { .wrap { padding: 0 18px; } }
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--on-accent); padding: 8px 14px; border-radius: 8px; z-index: 10; }
+.skip:focus { left: 12px; }
+
+section { scroll-margin-top: 80px; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 600; letter-spacing: -.02em; margin: 0 0 6px; }
+.sub { color: var(--muted); margin: 0 0 24px; max-width: 60ch; }
+.block { padding: 72px 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.chips li { border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: .9rem; background: var(--surface); }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 600; cursor: pointer;
+  background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); text-decoration: none; padding: 11px 20px; border-radius: 10px; }
+.btn.ghost { background: none; color: var(--text); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--accent); }
+
+/* Scroll effects (pure CSS). Only where they mean something, and only if the browser supports them
+   and the visitor has not asked for less motion. Without support the content is simply shown. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 6; background: var(--accent); transform-origin: left;
+      animation: grow linear both; animation-timeline: scroll(root); }
+    @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}

@@ -1,0 +1,193 @@
+{
+  "education": [
+    {
+      "school": "ISMAGI, Rabat",
+      "fr": "Cycle d'ingénieur – Ingénierie Informatique",
+      "en": "Engineering cycle, Computer Engineering (Ingénierie Informatique)",
+      "dates": {
+        "fr": "sept. 2025 – juil. 2027 (prévu)",
+        "en": "09/2025 – 07/2027 (expected)"
+      }
+    },
+    {
+      "school": "ISMAGI, Rabat",
+      "fr": "Licence – Développement Web et Mobile",
+      "en": "Bachelor's degree (Licence), Web and Mobile Development",
+      "dates": {
+        "fr": "2024 – 2025",
+        "en": "2024 – 2025"
+      }
+    },
+    {
+      "school": "MIAGE, Témara",
+      "fr": "Technicien Spécialisé – Développement Informatique",
+      "en": "Specialized Technician Diploma, Software Development",
+      "dates": {
+        "fr": "2022 – 2024",
+        "en": "2022 – 2024"
+      }
+    },
+    {
+      "school": "Institut de Rabat",
+      "fr": "Baccalauréat – Sciences de la Vie et de la Terre",
+      "en": "Baccalaureate, Life and Earth Sciences",
+      "dates": {
+        "fr": "2020 – 2021",
+        "en": "2020 – 2021"
+      }
+    }
+  ],
+  "experience": [
+    {
+      "org": {
+        "fr": "Restaurant (temps partiel)",
+        "en": "Restaurant (part-time)"
+      },
+      "role": {
+        "fr": "Équipier",
+        "en": "Team Member"
+      },
+      "dates": {
+        "fr": "juin 2026 – novembre 2026",
+        "en": "06/2026 – 11/2026"
+      },
+      "line": {
+        "fr": "Équipier en restauration, en parallèle de mes études ; à l'origine de l'application d'étiquetage.",
+        "en": "Restaurant team member alongside my studies; built the label-printing app."
+      },
+      "project": "etiquetage"
+    },
+    {
+      "org": "Haut-Commissariat au Plan (HCP)",
+      "role": {
+        "fr": "Stagiaire développeur",
+        "en": "Software Developer Intern"
+      },
+      "dates": {
+        "fr": "mai 2025 – juillet 2025",
+        "en": "05/2025 – 07/2025"
+      },
+      "line": {
+        "fr": "Système de gestion des visiteurs : API Django REST et application mobile React Native.",
+        "en": "Visitor management system: Django REST API and React Native mobile app."
+      },
+      "project": "gestion-visiteurs"
+    },
+    {
+      "org": "ITE-Consulting",
+      "role": {
+        "fr": "Stagiaire développeur WordPress",
+        "en": "WordPress Developer Intern"
+      },
+      "dates": {
+        "fr": "mars 2024 – mai 2024",
+        "en": "03/2024 – 05/2024"
+      },
+      "line": {
+        "fr": "Création de sites web avec WordPress et Elementor pour des clients.",
+        "en": "Built client websites with WordPress and Elementor, including e-commerce landing pages."
+      }
+    }
+  ],
+  "languages": [
+    {
+      "fr": "Arabe",
+      "en": "Arabic",
+      "level": {
+        "fr": "langue maternelle",
+        "en": "native"
+      }
+    },
+    {
+      "fr": "Anglais",
+      "en": "English",
+      "level": {
+        "fr": "C1",
+        "en": "C1"
+      }
+    },
+    {
+      "fr": "Français",
+      "en": "French",
+      "level": {
+        "fr": "B2",
+        "en": "B2"
+      }
+    }
+  ],
+  "otherProjects": [
+    {
+      "title": {
+        "fr": "MLOps – Détection d'intrusions",
+        "en": "MLOps pipeline for intrusion detection"
+      },
+      "context": {
+        "fr": "Projet de groupe (3) · ISMAGI · 2026",
+        "en": "Group project (3) · ISMAGI · 2026"
+      },
+      "line": {
+        "fr": "Pipeline MLOps de détection d'intrusions (NSL-KDD).",
+        "en": "MLOps pipeline for intrusion detection (NSL-KDD)."
+      },
+      "stack": [
+        "XGBoost",
+        "MLflow",
+        "FastAPI",
+        "Docker",
+        "GitHub Actions",
+        "Prometheus / Grafana"
+      ]
+    },
+    {
+      "title": {
+        "fr": "Sécurité réseau",
+        "en": "Network security"
+      },
+      "context": {
+        "fr": "Module ISMAGI",
+        "en": "ISMAGI module"
+      },
+      "line": {
+        "fr": "Proxy transparent Squid + SquidGuard, règles iptables (VM Kali).",
+        "en": "Transparent proxy with Squid + SquidGuard, iptables rules (Kali VMs)."
+      },
+      "stack": [
+        "Squid",
+        "SquidGuard",
+        "iptables",
+        "Linux"
+      ]
+    }
+  ],
+  "skills": {
+    "top5": "from profile-core.md",
+    "more": [
+      "Spring Data JPA",
+      "Spring Cloud",
+      "Microservices",
+      "JUnit",
+      {
+        "fr": "Programmation orientée objet (POO)",
+        "en": "Object-oriented programming (OOP)"
+      },
+      {
+        "fr": "Angular (en cours)",
+        "en": "Angular (in progress)"
+      },
+      "JavaScript",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "React",
+      "React Native",
+      "Redis",
+      "Socket.io",
+      "Python",
+      "Django",
+      "HTML5",
+      "CSS3",
+      "Git",
+      "GitHub"
+    ]
+  }
+}

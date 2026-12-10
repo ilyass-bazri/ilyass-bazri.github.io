@@ -1,0 +1,61 @@
+---
+import parcours from '../data/parcours.json';
+import { ui } from '../i18n.js';
+const { lang } = Astro.props;
+const t = ui[lang];
+const tr = (v) => (typeof v === 'string' ? v : v[lang]);
+---
+
+<section class="block" id="parcours" aria-labelledby="parcours-title">
+  <h2 id="parcours-title">{t.path.title}</h2>
+  <div class="cols">
+    <div>
+      <h3>{t.path.experience}</h3>
+      <ol class="line">
+        {parcours.experience.map((x) => (
+          <li>
+            <span class="dates">{x.dates[lang]}</span>
+            <strong>{x.role[lang]}</strong>
+            <span class="org">{tr(x.org)}</span>
+            <p>{x.line[lang]} {x.project && <a href={t.projectPath(x.project)}>{t.path.seeProject}</a>}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div>
+      <h3>{t.path.education}</h3>
+      <ol class="line">
+        {parcours.education.map((e) => (
+          <li>
+            <span class="dates">{e.dates[lang]}</span>
+            <strong>{e[lang]}</strong>
+            <span class="org">{e.school}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 20px; }
+  h3 { font-size: .95rem; font-weight: 600; color: var(--muted); margin: 0 0 14px; }
+  .line { position: relative; list-style: none; margin: 0; padding: 0 0 0 18px; display: grid; gap: 26px; }
+  /* grey track + teal line that fills in as the section scrolls into view (CSS only) */
+  .line::before, .line::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--line); }
+  .line::after { width: 2px; left: -.5px; background: var(--accent); transform-origin: top; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .line::after { animation: fill linear both; animation-timeline: view(); animation-range: entry 20% cover 55%; }
+      @keyframes fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    }
+  }
+  .line li { position: relative; display: flex; flex-direction: column; }
+  .line li::before { content: ''; position: absolute; z-index: 1; left: -23.5px; top: .5em; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .dates { font: .82rem 'JetBrains Mono', monospace; color: var(--muted); }
+  strong { font-weight: 600; margin-top: 2px; }
+  .org { color: var(--muted); font-size: .95rem; }
+  p { margin: 6px 0 0; font-size: .95rem; }
+  p a { color: var(--accent); font-weight: 600; white-space: nowrap; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+</style>

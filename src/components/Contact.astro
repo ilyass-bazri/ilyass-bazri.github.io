@@ -1,0 +1,42 @@
+---
+import ContactPanel from './ContactPanel.jsx';
+import profile from '../data/profile.json';
+import parcours from '../data/parcours.json';
+import { ui } from '../i18n.js';
+const { lang } = Astro.props;
+const t = ui[lang];
+const c = t.contact;
+const github = `https://github.com/${profile.githubUser}`;
+const short = (url) => url.replace(/^https:\/\/(www\.)?/, '');
+
+const channels = [
+  { id: 'email', key: 'email', label: c.email, value: profile.email, copy: profile.email, href: `mailto:${profile.email}`, action: c.write },
+  { id: 'linkedin', key: 'linkedin', label: 'LinkedIn', value: short(profile.linkedin), href: profile.linkedin, action: c.open },
+  { id: 'github', key: 'github', label: 'GitHub', value: short(github), href: github, action: c.open },
+  { id: 'location', key: 'location', label: c.location, value: profile.location[lang] },
+];
+const endpoints = {
+  contact: { email: profile.email, linkedin: short(profile.linkedin), github: short(github), location: profile.location[lang] },
+  [lang === 'fr' ? 'stage' : 'internship']: {
+    target: profile.target[lang], availability: profile.availability[lang], duration: profile.duration[lang], cities: profile.cities,
+  },
+  [lang === 'fr' ? 'profil' : 'profile']: {
+    name: profile.name, education: parcours.education[0][lang], top5: profile.top5, angular: lang === 'fr' ? 'en cours' : 'in progress',
+  },
+};
+---
+
+<section class="block contact reveal" id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">{c.title}</h2>
+  <p class="lead">
+    {profile.target[lang]} — <strong>{profile.availability[lang].toLowerCase()}</strong>, {profile.duration[lang]}, {profile.cities.join(t.hero.or)}.
+  </p>
+  <ContactPanel client:visible channels={channels} endpoints={endpoints} site={Astro.site.href}
+    t={{ copy: c.copy, copied: c.copied, copyFailed: c.copyFailed, console: c.console }} />
+</section>
+
+<style>
+  .contact { padding-bottom: 104px; }
+  .lead { font-size: clamp(1.1rem, 2.2vw, 1.45rem); line-height: 1.5; max-width: 46ch; margin: 6px 0 32px; color: var(--muted); }
+  .lead strong { color: var(--text); font-weight: 600; }
+</style>

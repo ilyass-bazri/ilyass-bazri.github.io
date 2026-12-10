@@ -1,43 +1,21 @@
-# Astro Starter Kit: Minimal
+# Portfolio — Ilyass Bazri
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Site personnel (FR / EN) : projets présentés avec leur architecture interactive, compétences, parcours et contact.
+Construit avec [Astro](https://astro.build) + React (uniquement pour le schéma interactif et la console API), CSS simple.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Commandes
+| Commande | Rôle |
+|---|---|
+| `npm run dev` | site en local sur http://localhost:4321 |
+| `npm run sync` | relit **uniquement** le bloc `site:` en haut des fiches `project-facts/*.md` et met à jour `src/data/*.json` |
+| `npm run build` | construit le site puis vérifie les règles (`scripts/check-rules.mjs`) ; s'arrête si une règle est cassée |
+| `npm test` | tests du placement des blocs et du lien Big Data |
 
-## 🚀 Project Structure
+## Mettre à jour un fait
+1. Modifier le bloc `site:` de la fiche dans `project-facts/` (la source unique, partagée avec le CV et LinkedIn).
+2. `npm run sync`, puis `npm run dev` pour vérifier.
+3. Envoyer sur GitHub : le site se reconstruit et se publie tout seul (`.github/workflows/deploy.yml`).
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Réglages
+- Nom d'utilisateur GitHub : `githubUser` dans `project-facts/profile-core.md` (une seule ligne).
+- Lien Big Data : `publicFrom` dans `project-facts/big-data-search-analytics.md`. Le site se reconstruit chaque jour, le lien apparaît tout seul à cette date.

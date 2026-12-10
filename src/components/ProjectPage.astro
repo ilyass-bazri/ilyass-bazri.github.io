@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import ArchitectureExplorer from './ArchitectureExplorer.jsx';
+import Gallery from './Gallery.astro';
+import profile from '../data/profile.json';
+import { ui, forBrowser } from '../i18n.js';
+const { lang, project } = Astro.props;
+const t = ui[lang];
+const other = ui[t.other.lang];
+const data = forBrowser(project, profile.githubUser, t.projectPath(project.slug));
+---
+
+<Base lang={lang} title={project.short[lang]} description={`${project.title[lang]} — ${project.facts[lang][0]}`}
+  altPath={other.projectPath(project.slug)} onePage={false}>
+  <article class="page">
+    <a class="back" href={`${t.home}#projets`}>{t.projects.back}</a>
+    <h1>{project.title[lang]}</h1>
+    <ArchitectureExplorer client:load projects={[data]} lang={lang} t={t.projects} single />
+    <Gallery project={project} lang={lang} />
+  </article>
+</Base>
+
+<style>
+  .page { padding: 48px 0 96px; }
+  .back { color: var(--muted); text-decoration: none; font-size: .95rem; }
+  .back:hover { color: var(--accent); }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; margin: 14px 0 10px; max-width: 26ch; }
+</style>

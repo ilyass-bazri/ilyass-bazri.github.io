@@ -1,0 +1,58 @@
+.cpanel { display: grid; grid-template-columns: 1fr 1.15fr; gap: 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--surface); }
+
+/* channels: each one is a "port" wired to the terminal */
+.side { border-right: 1px solid var(--line); padding: 14px; }
+.channels { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; position: relative; }
+.channels li { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid transparent; transition: background .2s, border-color .2s; }
+.channels li.active, .channels li:hover { background: var(--bg2); border-color: var(--line); }
+.channels .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.channels .txt { display: flex; flex-direction: column; min-width: 0; }
+.channels .lbl { font-size: .82rem; color: var(--muted); }
+.channels .val { font-weight: 600; overflow-wrap: anywhere; }
+.channels .acts { display: flex; gap: 6px; }
+.channels .acts button, .channels .acts a { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; transition: border-color .2s, color .2s, transform .15s; }
+.channels .acts button:hover, .channels .acts a:hover { border-color: var(--accent); color: var(--accent); }
+.channels .acts button:active, .channels .acts a:active { transform: scale(.94); }
+.channels .port { position: absolute; right: -19px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--line); border: 2px solid var(--surface); z-index: 1; transition: background .2s; }
+.channels li.active .port { background: var(--packet); box-shadow: 0 0 0 4px color-mix(in srgb, var(--packet) 25%, transparent); }
+.side .status { min-height: 1.5em; margin: 6px 0 0; padding: 2px 16px; color: var(--accent); font-weight: 600; font-size: .92rem; }
+
+/* terminal — stays dark in both themes */
+.term { background: #0A1822; color: #D7E3EA; font: 14px/1.65 'JetBrains Mono', ui-monospace, monospace; display: flex; flex-direction: column; min-width: 0; }
+.term .bar { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #0E2130; border-bottom: 1px solid #22394A; }
+.term .dots { display: flex; gap: 6px; }
+.term .dots i { width: 10px; height: 10px; border-radius: 50%; background: #2B4A5C; }
+.term .dots i:first-child { background: #4FD1B5; }
+.term .tabs { display: flex; gap: 2px; overflow-x: auto; }
+.term .tabs button { font: inherit; font-size: 13px; color: #9FB4C2; background: none; border: 0; border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+.term .tabs button[aria-selected='true'] { background: #183447; color: #fff; }
+.term .screen { padding: 18px 20px 24px; min-height: 270px; }
+.term .cmd { color: #E4EDF1; overflow-wrap: anywhere; }
+.term .prompt { color: #4FD1B5; }
+.term .caret { display: inline-block; width: .55em; height: 1.1em; vertical-align: -.2em; background: #4FD1B5; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+.term .caret.off { display: none; }
+@keyframes blink { 50% { opacity: 0; } }
+.term .ok { color: #F2B544; margin-top: 10px; }
+.term pre { margin: 8px 0 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.term pre > div { border-radius: 4px; transition: background .2s; }
+.term pre > div.hl { background: #F2B54422; box-shadow: -6px 0 0 #F2B544; }
+.term .k { color: #7CC4FF; }
+.term .s { color: #B9E39B; }
+.term .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+
+@media (max-width: 900px) {
+  .cpanel { grid-template-columns: 1fr; }
+  .side { border-right: 0; border-bottom: 1px solid var(--line); }
+  .channels .port { display: none; }
+}
+/* phone: buttons go under the text so addresses stay on one line */
+@media (max-width: 520px) {
+  .side { padding: 8px; }
+  .channels li { grid-template-columns: auto 1fr; grid-template-areas: 'ico txt' 'ico acts'; gap: 6px 12px; padding: 12px; }
+  .channels .ico { grid-area: ico; align-self: start; width: 38px; height: 38px; }
+  .channels .txt { grid-area: txt; }
+  .channels .acts { grid-area: acts; }
+  .channels .val { font-size: .93rem; overflow-wrap: normal; word-break: break-word; }
+  .term { font-size: 13px; }
+  .term .screen { padding: 14px 14px 20px; min-height: 0; }
+}

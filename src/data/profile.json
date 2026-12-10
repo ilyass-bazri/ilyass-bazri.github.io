@@ -1,0 +1,37 @@
+{
+  "name": "Ilyass Bazri",
+  "githubUser": "ilyass-bazri",
+  "email": "bazriilyass717@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/ilyass-bazri",
+  "location": {
+    "fr": "Témara, Maroc",
+    "en": "Témara, Morocco"
+  },
+  "headline": {
+    "fr": "Étudiant en cycle d'ingénieur – Ingénierie Informatique (ISMAGI) | Java · Spring Boot · Angular (en cours) | Recherche stage PFE – Rabat / Casablanca",
+    "en": "Engineering-cycle student – Computer Engineering (ISMAGI) | Java · Spring Boot · Angular (in progress) | Seeking a final-year internship (PFE) – Rabat / Casablanca"
+  },
+  "top5": [
+    "Java",
+    "Spring Boot",
+    "API REST",
+    "PostgreSQL",
+    "Docker"
+  ],
+  "target": {
+    "fr": "Stage de fin d'études (PFE) en développement logiciel, Java / Spring Boot",
+    "en": "Java / Spring Boot final-year internship (PFE)"
+  },
+  "availability": {
+    "fr": "À partir de février 2027",
+    "en": "From February 2027"
+  },
+  "duration": {
+    "fr": "4 à 6 mois",
+    "en": "4 to 6 months"
+  },
+  "cities": [
+    "Rabat",
+    "Casablanca"
+  ]
+}

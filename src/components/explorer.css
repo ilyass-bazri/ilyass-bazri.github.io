@@ -1,0 +1,47 @@
+.explorer .tabs { display: flex; gap: 4px; overflow-x: auto; padding: 4px; background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; width: max-content; max-width: 100%; scrollbar-width: thin; }
+.explorer .tabs button { font: inherit; font-size: .93rem; color: var(--muted); background: none; border: 0; border-radius: 9px; padding: 9px 16px; cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
+.explorer .tabs button:hover { color: var(--text); }
+.explorer .tabs button[aria-selected='true'] { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+
+.explorer .stage { display: grid; grid-template-columns: 1.6fr 1fr; margin-top: 18px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); }
+.explorer .canvas { background: radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0) 0 0 / 22px 22px, var(--bg2); border-right: 1px solid var(--line); padding: 12px; display: flex; flex-direction: column; justify-content: center; }
+.explorer .hint { font-size: .85rem; color: var(--muted); margin: 4px 8px; }
+
+.diagram { width: 100%; height: auto; display: block; overflow: visible; }
+.diagram .edge { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .7s ease-out forwards; animation-delay: calc(var(--i) * 90ms + 250ms); transition: stroke .25s, opacity .25s; }
+/* "registers / reads config" arrows: faint dots, no draw animation, no packets */
+.diagram .edge.infra { stroke-width: 1.4; stroke-dasharray: 0.012 0.018; stroke-dashoffset: 0; animation: none; stroke: var(--muted); opacity: .6; stroke-linecap: round; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.diagram .elabel { font: 11px 'JetBrains Mono', monospace; fill: var(--muted); text-anchor: middle; paint-order: stroke; stroke: var(--bg2); stroke-width: 4px; }
+.diagram .node { cursor: pointer; opacity: 0; animation: pop .45s cubic-bezier(.2, .8, .3, 1.2) forwards; animation-delay: calc(var(--i) * 70ms); transition: opacity .25s; outline: none; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.diagram .node rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; transition: stroke .2s, fill .2s; }
+.diagram .node text { font: 600 14px 'Sora', sans-serif; fill: var(--text); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.diagram .node text.small { font-size: 11.5px; }
+.diagram .node circle { fill: var(--accent); }
+.diagram .node:hover rect { stroke: var(--accent); }
+.diagram .node:focus-visible rect { stroke: var(--accent); stroke-width: 3; }
+.diagram .node.on rect { stroke: var(--accent); stroke-width: 2.5; fill: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.diagram.focus .node:not(.near) { opacity: var(--dim) !important; }
+.diagram.focus .edge:not(.near) { opacity: var(--dim); }
+.diagram.focus .edge.near { stroke: var(--accent); opacity: 1; }
+.diagram .packet { fill: var(--packet); }
+
+.explorer .info { padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 14px; animation: slidein .35s ease both; }
+@keyframes slidein { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+.explorer .info h3 { margin: 0; font-size: 1.2rem; line-height: 1.3; letter-spacing: -.01em; }
+.explorer .ctx { color: var(--muted); font-size: .9rem; margin: -6px 0 0; }
+.explorer .facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+.explorer .facts li { padding-left: 18px; position: relative; font-size: .95rem; }
+.explorer .facts li::before { content: ''; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+.explorer .sel { border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; font-size: .92rem; min-height: 3.4em; margin: 0; }
+.explorer .sel b { color: var(--accent); }
+.explorer .stack { display: flex; flex-wrap: wrap; gap: 6px; }
+.explorer .stack span { font: 12.5px 'JetBrains Mono', monospace; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; color: var(--muted); }
+.explorer .links { margin: auto 0 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .92rem; color: var(--muted); }
+.explorer .links a { color: var(--accent); font-weight: 600; }
+
+@media (max-width: 900px) {
+  .explorer .stage { grid-template-columns: 1fr; }
+  .explorer .canvas { border-right: 0; border-bottom: 1px solid var(--line); }
+}

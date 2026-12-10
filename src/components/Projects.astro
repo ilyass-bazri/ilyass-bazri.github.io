@@ -1,0 +1,39 @@
+---
+import ArchitectureExplorer from './ArchitectureExplorer.jsx';
+import projects from '../data/projects.json';
+import profile from '../data/profile.json';
+import parcours from '../data/parcours.json';
+import { ui, forBrowser } from '../i18n.js';
+const { lang } = Astro.props;
+const t = ui[lang];
+// Links are decided here, at build time: the Big Data link is simply absent before its date.
+const data = projects.map((p) => forBrowser(p, profile.githubUser, t.projectPath(p.slug)));
+---
+
+<section class="block" id="projets" aria-labelledby="projets-title">
+  <h2 id="projets-title">{t.projects.title}</h2>
+  <p class="sub">{t.projects.intro}</p>
+  <ArchitectureExplorer client:visible projects={data} lang={lang} t={t.projects} />
+
+  <h3 class="others-title">{t.projects.others}</h3>
+  <ul class="others">
+    {parcours.otherProjects.map((p) => (
+      <li class="reveal">
+        <strong>{p.title[lang]}</strong>
+        <span class="ctx">{p.context[lang]}</span>
+        {p.line && <p>{p.line[lang]}</p>}
+        <span class="stack">{p.stack.map((s) => <span>{s}</span>)}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .others-title { font-size: 1.15rem; font-weight: 600; margin: 48px 0 14px; }
+  .others { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .others li { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; background: var(--surface); display: flex; flex-direction: column; gap: 6px; }
+  .ctx { color: var(--muted); font-size: .88rem; }
+  .others p { margin: 2px 0 4px; font-size: .95rem; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .stack span { font: 12.5px 'JetBrains Mono', monospace; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; color: var(--muted); }
+</style>

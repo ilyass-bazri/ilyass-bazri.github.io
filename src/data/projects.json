@@ -1,0 +1,741 @@
+[
+  {
+    "slug": "microservices",
+    "order": 1,
+    "short": {
+      "fr": "Microservices",
+      "en": "Microservices"
+    },
+    "title": {
+      "fr": "Architecture microservices – Cabinet médical (projet académique)",
+      "en": "Microservices architecture: medical practice"
+    },
+    "context": {
+      "fr": "Projet académique · ISMAGI · 2026",
+      "en": "Academic project · ISMAGI · 2026"
+    },
+    "stack": [
+      "Java",
+      "Spring Boot",
+      "Spring Cloud",
+      "Microservices",
+      "Docker"
+    ],
+    "images": [
+      {
+        "src": "microservices/frontend-patients.png",
+        "alt": {
+          "fr": "Interface web : liste des patients (données de démonstration)",
+          "en": "Web interface: patient list (demo data)"
+        }
+      }
+    ],
+    "repo": "microservices-cabinet-medical",
+    "facts": {
+      "fr": [
+        "5 services Spring Boot : patients, rendez-vous, Eureka, Config Server, API Gateway",
+        "Appel entre services avec OpenFeign, protégé par un circuit breaker Resilience4j (fallback testé)",
+        "Spring Data JPA, validation, gestion d'erreurs centralisée",
+        "20 tests (JUnit 5, Mockito, MockMvc) et lancement complet avec Docker Compose"
+      ],
+      "en": [
+        "Developed 5 Spring Boot services: patients, appointments, Eureka, Config Server, API Gateway.",
+        "Connected services with OpenFeign, protected by a Resilience4j circuit breaker (fallback tested).",
+        "Spring Data JPA, validation, centralized error handling",
+        "20 tests (JUnit 5, Mockito, MockMvc); Docker Compose."
+      ]
+    },
+    "diagram": {
+      "nodes": [
+        {
+          "id": "client",
+          "layer": 1,
+          "label": {
+            "fr": "Client",
+            "en": "Client"
+          },
+          "fact": {
+            "fr": "Toutes les requêtes passent par l'API Gateway.",
+            "en": "Every request goes through the API Gateway."
+          }
+        },
+        {
+          "id": "gw",
+          "layer": 2,
+          "label": {
+            "fr": "API Gateway",
+            "en": "API Gateway"
+          },
+          "fact": {
+            "fr": "Point d'entrée unique vers les services.",
+            "en": "Single entry point to the services."
+          }
+        },
+        {
+          "id": "patient",
+          "layer": 3,
+          "label": {
+            "fr": "Patients",
+            "en": "Patients"
+          },
+          "fact": {
+            "fr": "Gestion des patients · Spring Data JPA, validation.",
+            "en": "Patient management · Spring Data JPA, validation."
+          }
+        },
+        {
+          "id": "rdv",
+          "layer": 3,
+          "label": {
+            "fr": "Rendez-vous",
+            "en": "Appointments"
+          },
+          "fact": {
+            "fr": "Appelle le service patients avec OpenFeign, protégé par Resilience4j (fallback testé).",
+            "en": "Calls the patient service with OpenFeign, protected by Resilience4j (fallback tested)."
+          }
+        },
+        {
+          "id": "eureka",
+          "layer": 4,
+          "label": {
+            "fr": "Eureka",
+            "en": "Eureka"
+          },
+          "fact": {
+            "fr": "Annuaire : tous les services s'y enregistrent.",
+            "en": "Service registry: every service registers here."
+          }
+        },
+        {
+          "id": "config",
+          "layer": 4,
+          "label": {
+            "fr": "Config Server",
+            "en": "Config Server"
+          },
+          "fact": {
+            "fr": "Tous les services y lisent leur configuration.",
+            "en": "Every service reads its configuration here."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "gw"
+        },
+        {
+          "from": "gw",
+          "to": "patient"
+        },
+        {
+          "from": "gw",
+          "to": "rdv"
+        },
+        {
+          "from": "rdv",
+          "to": "patient",
+          "label": "OpenFeign"
+        },
+        {
+          "from": "gw",
+          "to": "eureka",
+          "kind": "infra"
+        },
+        {
+          "from": "patient",
+          "to": "eureka",
+          "kind": "infra"
+        },
+        {
+          "from": "rdv",
+          "to": "eureka",
+          "kind": "infra"
+        },
+        {
+          "from": "gw",
+          "to": "config",
+          "kind": "infra"
+        },
+        {
+          "from": "patient",
+          "to": "config",
+          "kind": "infra"
+        },
+        {
+          "from": "rdv",
+          "to": "config",
+          "kind": "infra"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "youscout",
+    "order": 2,
+    "short": {
+      "fr": "YouScout",
+      "en": "YouScout"
+    },
+    "title": {
+      "fr": "YouScout – Plateforme de découverte de talents footballistiques (PFA)",
+      "en": "YouScout: football talent discovery platform"
+    },
+    "context": {
+      "fr": "Projet de fin d'année · réalisé seul · 2025 – 2026",
+      "en": "Final-year project (PFA), built alone · 2025 – 2026"
+    },
+    "stack": [
+      "Node.js",
+      "PostgreSQL",
+      "Redis",
+      "React Native",
+      "Docker"
+    ],
+    "images": [
+      {
+        "src": "youscout/youscout-admin-dashboard.png",
+        "alt": {
+          "fr": "Panneau d'administration YouScout (données de test)",
+          "en": "YouScout admin panel (test data)"
+        }
+      },
+      {
+        "src": "youscout/youscout-notation-competences.png",
+        "alt": {
+          "fr": "Application mobile : notation des compétences par étoiles",
+          "en": "Mobile app: star skill ratings"
+        }
+      }
+    ],
+    "repo": "youscout",
+    "facts": {
+      "fr": [
+        "Notation des compétences par étoiles (1 à 5) sur chaque vidéo, moyenne affichée sur le profil",
+        "3 fils vidéo (For You, Following, Trending) avec cache Redis",
+        "Messagerie temps réel (Socket.io) : indicateur de saisie, accusés de lecture",
+        "API Node.js/Express + Prisma + PostgreSQL (18 modèles, 74 routes), app React Native (Expo), admin React"
+      ],
+      "en": [
+        "1 to 5 star skill ratings on each video",
+        "3 video feeds (For You, Following, Trending) with Redis caching",
+        "Real-time messaging with Socket.io (typing indicator, read receipts) and video upload to Cloudinary.",
+        "Express + Prisma + PostgreSQL API: 18 models, 74 routes, JWT authentication, rate limiting."
+      ]
+    },
+    "diagram": {
+      "nodes": [
+        {
+          "id": "mobile",
+          "layer": 1,
+          "label": {
+            "fr": "App React Native",
+            "en": "React Native app"
+          },
+          "fact": {
+            "fr": "Application mobile (Expo) : fils vidéo, notation par étoiles.",
+            "en": "Mobile app (Expo): video feeds, star ratings."
+          }
+        },
+        {
+          "id": "admin",
+          "layer": 1,
+          "label": {
+            "fr": "Admin React",
+            "en": "React admin"
+          },
+          "fact": {
+            "fr": "Panneau d'administration.",
+            "en": "Admin panel."
+          }
+        },
+        {
+          "id": "api",
+          "layer": 2,
+          "label": {
+            "fr": "API Express",
+            "en": "Express API"
+          },
+          "fact": {
+            "fr": "Express + Prisma : 18 modèles, 74 routes, JWT, limitation de débit.",
+            "en": "Express + Prisma: 18 models, 74 routes, JWT, rate limiting."
+          }
+        },
+        {
+          "id": "pg",
+          "layer": 3,
+          "label": {
+            "fr": "PostgreSQL",
+            "en": "PostgreSQL"
+          },
+          "fact": {
+            "fr": "Base de données (Prisma, 18 modèles).",
+            "en": "Database (Prisma, 18 models)."
+          }
+        },
+        {
+          "id": "redis",
+          "layer": 3,
+          "label": {
+            "fr": "Redis",
+            "en": "Redis"
+          },
+          "fact": {
+            "fr": "Cache des 3 fils vidéo.",
+            "en": "Cache for the 3 video feeds."
+          }
+        },
+        {
+          "id": "io",
+          "layer": 3,
+          "label": {
+            "fr": "Socket.io",
+            "en": "Socket.io"
+          },
+          "fact": {
+            "fr": "Messagerie temps réel : saisie en cours, accusés de lecture.",
+            "en": "Real-time messaging: typing indicator, read receipts."
+          }
+        },
+        {
+          "id": "cloud",
+          "layer": 3,
+          "label": {
+            "fr": "Cloudinary",
+            "en": "Cloudinary"
+          },
+          "fact": {
+            "fr": "L'API envoie les vidéos vers Cloudinary.",
+            "en": "The API uploads videos to Cloudinary."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "mobile",
+          "to": "api"
+        },
+        {
+          "from": "admin",
+          "to": "api"
+        },
+        {
+          "from": "api",
+          "to": "pg"
+        },
+        {
+          "from": "api",
+          "to": "redis"
+        },
+        {
+          "from": "api",
+          "to": "io"
+        },
+        {
+          "from": "api",
+          "to": "cloud"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "freshtrack",
+    "order": 3,
+    "short": {
+      "fr": "FreshTrack",
+      "en": "FreshTrack"
+    },
+    "title": {
+      "fr": "FreshTrack — suivi des durées de conservation en cuisine (Laravel + React)",
+      "en": "FreshTrack — kitchen shelf-life tracking (Laravel + React)"
+    },
+    "context": {
+      "fr": "Projet académique · ISMAGI · réalisé seul · déc. 2026",
+      "en": "Academic project · ISMAGI · solo · Dec 2026"
+    },
+    "stack": [
+      "Laravel",
+      "React.js",
+      "API REST",
+      "MySQL",
+      "Tailwind CSS"
+    ],
+    "images": [
+      {
+        "src": "freshtrack/tableau-de-bord.png",
+        "alt": {
+          "fr": "Tableau de bord FreshTrack (données de démonstration)",
+          "en": "FreshTrack dashboard (demo data)"
+        }
+      },
+      {
+        "src": "freshtrack/statistiques.png",
+        "alt": {
+          "fr": "Statistiques de gaspillage",
+          "en": "Waste statistics"
+        }
+      }
+    ],
+    "repo": "freshtrack",
+    "facts": {
+      "fr": [
+        "API REST Laravel 12 : authentification par token (Sanctum), rôles gérant / employé appliqués côté API (Policies)",
+        "Date limite calculée côté serveur pour chaque lot, état frais / bientôt / expiré",
+        "« Jeter tous les lots expirés » en une seule transaction",
+        "31 tests PHPUnit (API) + 5 tests Vitest (composants)"
+      ],
+      "en": [
+        "Login with Sanctum tokens, two roles (manager / employee), rights enforced in the API (Policies + Gate → 403)",
+        "Expiry computed server-side, state fresh / soon / expired",
+        "Bulk discard of all expired batches in one DB transaction",
+        "31 PHPUnit feature tests + 5 Vitest tests"
+      ]
+    },
+    "diagram": {
+      "nodes": [
+        {
+          "id": "spa",
+          "layer": 1,
+          "label": {
+            "fr": "SPA React 19",
+            "en": "React 19 SPA"
+          },
+          "fact": {
+            "fr": "Interface React 19 + Tailwind CSS, responsive, en français.",
+            "en": "React 19 + Tailwind CSS interface, responsive, in French."
+          }
+        },
+        {
+          "id": "api",
+          "layer": 2,
+          "label": {
+            "fr": "API Laravel 12",
+            "en": "Laravel 12 API"
+          },
+          "fact": {
+            "fr": "Sanctum, rôles (Policies), Form Requests, API Resources.",
+            "en": "Sanctum, roles (Policies), Form Requests, API Resources."
+          }
+        },
+        {
+          "id": "db",
+          "layer": 3,
+          "label": {
+            "fr": "MySQL",
+            "en": "MySQL"
+          },
+          "fact": {
+            "fr": "Date limite calculée côté serveur ; « jeter les lots expirés » en une transaction.",
+            "en": "Expiry computed server-side; expired batches discarded in one transaction."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "spa",
+          "to": "api",
+          "label": "JSON"
+        },
+        {
+          "from": "api",
+          "to": "db"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "big-data",
+    "order": 4,
+    "short": {
+      "fr": "Big Data",
+      "en": "Big Data"
+    },
+    "title": {
+      "fr": "Analyse des recherches pédagogiques sans résultat (Hadoop + MongoDB)",
+      "en": "Pedagogical search analytics (Hadoop + MongoDB)"
+    },
+    "context": {
+      "fr": "Projet académique Big Data · ISMAGI · réalisé seul · déc. 2026",
+      "en": "Academic Big Data project · ISMAGI · solo · Dec 2026"
+    },
+    "stack": [
+      "Apache Hadoop",
+      "MongoDB",
+      "Python",
+      "Big Data",
+      "Flask"
+    ],
+    "images": [
+      {
+        "src": "big-data/dashboard_desktop.png",
+        "alt": {
+          "fr": "Tableau de bord Flask + Chart.js (données fictives)",
+          "en": "Flask + Chart.js dashboard (fictitious data)"
+        }
+      }
+    ],
+    "repo": "pedagogical-search-analytics",
+    "facts": {
+      "fr": [
+        "Job Hadoop Streaming (mapper / reducer en Python) sur HDFS : par thème et par semaine ISO",
+        "Lignes invalides comptées, jamais ignorées en silence",
+        "MongoDB : index unique thème + semaine créé par le code, requête d'évolution qui utilise l'index (vérifié avec explain)",
+        "Mesuré sur 100 000 recherches générées : 160 documents (10 thèmes × 16 semaines). Données fictives"
+      ],
+      "en": [
+        "Hadoop Streaming job (Python mapper + reducer) on HDFS, per theme and ISO week",
+        "Invalid lines are counted with Hadoop counters, not dropped silently",
+        "MongoDB: unique index theme + week created in code; explain confirmed the index is used (IXSCAN)",
+        "100,000 lines → 160 documents (10 themes × 16 weeks). Fictitious generated data"
+      ]
+    },
+    "diagram": {
+      "nodes": [
+        {
+          "id": "gen",
+          "layer": 1,
+          "label": {
+            "fr": "Générateur Python",
+            "en": "Python generator"
+          },
+          "fact": {
+            "fr": "Données fictives reproductibles (graine fixe).",
+            "en": "Fictitious, reproducible data (fixed seed)."
+          }
+        },
+        {
+          "id": "hadoop",
+          "layer": 2,
+          "label": {
+            "fr": "Hadoop Streaming",
+            "en": "Hadoop Streaming"
+          },
+          "fact": {
+            "fr": "Mapper / reducer Python sur HDFS.",
+            "en": "Python mapper / reducer on HDFS."
+          }
+        },
+        {
+          "id": "mongo",
+          "layer": 3,
+          "label": {
+            "fr": "MongoDB",
+            "en": "MongoDB"
+          },
+          "fact": {
+            "fr": "Un document par thème et semaine, index unique.",
+            "en": "One document per theme and week, unique index."
+          }
+        },
+        {
+          "id": "flask",
+          "layer": 4,
+          "label": {
+            "fr": "Flask + Chart.js",
+            "en": "Flask + Chart.js"
+          },
+          "fact": {
+            "fr": "Tableau de bord : taux sans résultat et volume.",
+            "en": "Dashboard: zero-result rate and volume."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "gen",
+          "to": "hadoop",
+          "label": "JSONL"
+        },
+        {
+          "from": "hadoop",
+          "to": "mongo"
+        },
+        {
+          "from": "mongo",
+          "to": "flask"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gestion-visiteurs",
+    "order": 5,
+    "short": {
+      "fr": "Gestion des visiteurs",
+      "en": "Visitor management"
+    },
+    "title": {
+      "fr": "Système de gestion des visiteurs",
+      "en": "Visitor management system"
+    },
+    "context": {
+      "fr": "Stage · 2025",
+      "en": "Internship · 2025"
+    },
+    "stack": [
+      "Python",
+      "Django",
+      "API REST",
+      "React Native",
+      "PostgreSQL"
+    ],
+    "repo": "visitor-management-system",
+    "facts": {
+      "fr": [
+        "Développement d'un système de gestion des visiteurs pour améliorer l'accueil et la traçabilité des entrées",
+        "API Django REST Framework (authentification JWT) avec base PostgreSQL",
+        "Application mobile React Native (Expo)",
+        "Génération de QR codes, badges PDF, notifications, interface multilingue"
+      ],
+      "en": [
+        "Visitor management system to improve reception and entry traceability",
+        "Django REST Framework API (JWT authentication) with PostgreSQL",
+        "React Native mobile app (Expo)",
+        "QR codes, PDF badges, notifications and a multilingual interface."
+      ]
+    },
+    "diagram": {
+      "nodes": [
+        {
+          "id": "app",
+          "layer": 1,
+          "label": {
+            "fr": "App React Native",
+            "en": "React Native app"
+          },
+          "fact": {
+            "fr": "Application mobile (Expo), interface multilingue.",
+            "en": "Mobile app (Expo), multilingual interface."
+          }
+        },
+        {
+          "id": "api",
+          "layer": 2,
+          "label": {
+            "fr": "API Django REST",
+            "en": "Django REST API"
+          },
+          "fact": {
+            "fr": "Authentification JWT, QR codes, badges PDF, notifications.",
+            "en": "JWT authentication, QR codes, PDF badges, notifications."
+          }
+        },
+        {
+          "id": "db",
+          "layer": 3,
+          "label": {
+            "fr": "PostgreSQL",
+            "en": "PostgreSQL"
+          },
+          "fact": {
+            "fr": "Base de données de l'API.",
+            "en": "The API's database."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "app",
+          "to": "api",
+          "label": "JWT"
+        },
+        {
+          "from": "api",
+          "to": "db"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "etiquetage",
+    "order": 6,
+    "short": {
+      "fr": "Étiquetage",
+      "en": "Labelling"
+    },
+    "title": {
+      "fr": "Application d'étiquetage – restaurant",
+      "en": "Label-printing app – restaurant"
+    },
+    "context": {
+      "fr": "Initiative personnelle, avec l'accord du manager · 2026",
+      "en": "Personal initiative, with the manager's approval · 2026"
+    },
+    "stack": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "repo": null,
+    "repoNote": {
+      "fr": "Code non public",
+      "en": "Code not public"
+    },
+    "facts": {
+      "fr": [
+        "Outil web qui remplace les étiquettes de péremption écrites à la main : calcul automatique des dates",
+        "Impression directe sur l'imprimante Zebra ZD230 (TCP/IP, port 9100)",
+        "Étiquettes multi-produits, étiquettes de décongélation, mode « dates seules »",
+        "Boutons de routine quotidienne qui impriment toutes les étiquettes du service en un clic"
+      ],
+      "en": [
+        "Web app (HTML, CSS, JavaScript) that calculates ingredient expiry dates, replacing handwritten labels",
+        "Prints on the Zebra printer over TCP/IP",
+        "Multi-item, defrost and date-only labels",
+        "Each shift's routine labels printed in one click."
+      ]
+    },
+    "diagram": {
+      "nodes": [
+        {
+          "id": "page",
+          "layer": 1,
+          "label": {
+            "fr": "Page web",
+            "en": "Web page"
+          },
+          "fact": {
+            "fr": "HTML, CSS, JavaScript, sans framework.",
+            "en": "HTML, CSS, JavaScript, no framework."
+          }
+        },
+        {
+          "id": "calc",
+          "layer": 2,
+          "label": {
+            "fr": "Calcul des dates",
+            "en": "Date calculation"
+          },
+          "fact": {
+            "fr": "Dates de péremption calculées automatiquement.",
+            "en": "Expiry dates calculated automatically."
+          }
+        },
+        {
+          "id": "zebra",
+          "layer": 3,
+          "label": {
+            "fr": "Zebra ZD230",
+            "en": "Zebra ZD230"
+          },
+          "fact": {
+            "fr": "Impression directe en TCP/IP, port 9100.",
+            "en": "Direct printing over TCP/IP, port 9100."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "page",
+          "to": "calc"
+        },
+        {
+          "from": "calc",
+          "to": "zebra",
+          "label": "TCP 9100"
+        }
+      ]
+    }
+  }
+]
