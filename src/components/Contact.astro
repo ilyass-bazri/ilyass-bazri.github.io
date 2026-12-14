@@ -29,7 +29,7 @@ const endpoints = {
 <section class="block contact reveal" id="contact" aria-labelledby="contact-title">
   <h2 id="contact-title">{c.title}</h2>
   <p class="lead">
-    {profile.target[lang]} — <strong>{profile.availability[lang].toLowerCase()}</strong>, {profile.duration[lang]}, {profile.cities.join(t.hero.or)}.
+    {profile.target[lang]} — <strong>{profile.availability[lang][0].toLowerCase() + profile.availability[lang].slice(1)}</strong>, {profile.duration[lang]}, {profile.cities.join(t.hero.or)}.
   </p>
   <ContactPanel client:visible channels={channels} endpoints={endpoints} site={Astro.site.href}
     t={{ copy: c.copy, copied: c.copied, copyFailed: c.copyFailed, console: c.console }} />

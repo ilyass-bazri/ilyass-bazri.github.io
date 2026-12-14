@@ -16,6 +16,7 @@ const list = projects.map((p) => ({ slug: p.slug, short: p.short[lang], stack: p
     <div class="cta">
       <a class="btn" href="#projets">{ui[lang].hero.seeProjects}</a>
       <a class="btn ghost" href="#contact">{ui[lang].hero.contactMe}</a>
+      <a class="btn ghost" href={t.cvFile} download>{t.cv}</a>
     </div>
   </div>
   <HeroDevice client:load skills={profile.top5} projects={list} t={t.device} />

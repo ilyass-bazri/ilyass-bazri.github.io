@@ -8,7 +8,7 @@ export const ui = {
     nav: { projects: 'Projets', skills: 'Compétences', path: 'Parcours', contact: 'Contact' },
     skip: 'Aller au contenu',
     theme: 'Changer de thème (clair / sombre)',
-    hero: { target: 'Recherche', available: 'Disponibilité', cities: 'Villes', or: ' ou ', seeProjects: 'Voir les projets', contactMe: 'Me contacter',
+    hero: { target: 'Recherche', available: 'Disponibilité', cities: 'Villes', or: ' ou ', seeProjects: 'Voir les projets', contactMe: 'Me contacter', cv: 'Télécharger mon CV', cvFile: '/CV_Ilyass_Bazri_FR.pdf',
       device: { keyboard: 'Mes 5 compétences principales', tip: 'Appuyez sur une touche pour voir les projets qui utilisent cette compétence.', project: 'projet', projects: 'projets' } },
     projects: {
       title: 'Projets',
@@ -46,7 +46,7 @@ export const ui = {
     nav: { projects: 'Projects', skills: 'Skills', path: 'Background', contact: 'Contact' },
     skip: 'Skip to content',
     theme: 'Switch theme (light / dark)',
-    hero: { target: 'Looking for', available: 'Availability', cities: 'Cities', or: ' or ', seeProjects: 'See the projects', contactMe: 'Contact me',
+    hero: { target: 'Looking for', available: 'Availability', cities: 'Cities', or: ' or ', seeProjects: 'See the projects', contactMe: 'Contact me', cv: 'Download my CV', cvFile: '/CV_Ilyass_Bazri_EN.pdf',
       device: { keyboard: 'My top 5 skills', tip: 'Press a key to see the projects that use this skill.', project: 'project', projects: 'projects' } },
     projects: {
       title: 'Projects',
